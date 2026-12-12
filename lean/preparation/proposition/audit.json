@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero entries in any of the fifteen positions are allowed, and setting all of them to zero gives the identity.",
+      "clause": "real-unit-lower-triangular-parameters",
+      "conclusion": "This clause fixes the six by six input matrix used to construct the polynomial.",
+      "definitions": "The row order is the one in the rendered matrix. Lean uses variables zero through fourteen in that order.",
+      "dependencies": "Section Two explains the normalization in dimension three. The Appendix coefficients identify the corresponding six dimensional row pattern.",
+      "hypotheses": "Unit diagonal and zero strict upper triangle are built into the matrix and impose no conditions on its parameters.",
+      "nonvacuity": "Each real assignment gives a unit lower triangular matrix, so the parameterized family exists for every assignment.",
+      "quantifiers": "All fifteen strict lower triangular entries are free indeterminates, one for each indexed variable.",
+      "scope_and_credit": "Jeffrey Uhlmann supplied the normalization and printed the six dimensional polynomial. The Lean matrix records that parameterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero specialization the strict part vanishes, so the inverse expression evaluates to the identity.",
+      "clause": "nilpotent-part-and-inverse",
+      "conclusion": "Multiplying the alternating sum by the original matrix on either side gives the identity matrix.",
+      "definitions": "Subtracting the identity defines the strict lower triangular part. Its alternating powers through the fifth power define the inverse.",
+      "dependencies": "The construction uses nilpotence from the fixed size and the matrix ring operations behind the normalized Cholesky factor.",
+      "hypotheses": "The sixth power of the strict lower triangular part vanishes by the matrix shape, for every specialization.",
+      "nonvacuity": "The inverse is defined by finite polynomial operations and applies to every specialization of the fifteen variables.",
+      "quantifiers": "The inverse expression is an identity for the fixed symbolic matrix in the polynomial ring on the fifteen variables.",
+      "scope_and_credit": "This formula expresses the inverse required by Uhlmann’s normalized relative gain array over the same polynomial ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant of the entrywise product is positive at every real specialization by the Schur product theorem.",
+      "clause": "entrywise-product-and-adjugate-entry",
+      "conclusion": "The first row and second column of the adjugate is the signed minor formed by deleting the second row and first column.",
+      "definitions": "Lean multiplies the lower triangular factor by its transpose, forms the inverse using the transposed inverse factor, and multiplies entries pointwise.",
+      "dependencies": "The inverse formula explains the denominator of the array entry. The Appendix factors and recorded coefficient comparison identify its numerator.",
+      "hypotheses": "The unit triangular factor is invertible for all real parameter assignments. Its product with its transpose is positive definite.",
+      "nonvacuity": "Setting only the first triangular parameter to one yields an adjugate entry equal to one.",
+      "quantifiers": "Both matrix indices range over six positions, and the adjugate is evaluated at one fixed off-diagonal position.",
+      "scope_and_credit": "Appendix A specifies this representative position. Uhlmann’s broader conjecture about the whole array appears separately in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero summands give an empty sum equal to zero. Zero polynomials may also occur in any finite family.",
+      "clause": "finite-sum-of-squares",
+      "conclusion": "Lean states the existence of the certificate by a single equality in the multivariate polynomial ring.",
+      "definitions": "A summand is the square of a real multivariate polynomial in the same fifteen indeterminates.",
+      "dependencies": "The finite index type and the finite sum express precisely the finite family and polynomial addition in the source question.",
+      "hypotheses": "The source question leaves both the number of summands and their degrees unspecified, as does the Lean existential.",
+      "nonvacuity": "A specialization with only the first parameter equal to one gives value one, so the empty family cannot witness this target.",
+      "quantifiers": "There exists a natural number of summands and a polynomial for each member of the finite index type of that size.",
+      "scope_and_credit": "Uhlmann explicitly raises conversion of the Appendix polynomial into a sum of squares on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All zero and sparse assignments are allowed. The equality itself is stated before assigning values.",
+      "clause": "unconstrained-real-polynomial-identity",
+      "conclusion": "The equality compares two elements of the same polynomial ring, so any real specialization preserves it.",
+      "definitions": "The polynomial type is indexed by fifteen variables and has the real numbers as its coefficient field.",
+      "dependencies": "The construction uses real multivariate polynomials, matrix operations over that ring, and the finite sum of powers.",
+      "hypotheses": "There are no inequalities, degree bounds, or restrictions on the indeterminates or on the coefficients of the witnesses.",
+      "nonvacuity": "The polynomial ring contains the free generators and real constants and supports the nonzero specialized value described above.",
+      "quantifiers": "The fifteen indeterminates are fixed free generators, and the equality asserts a formal identity across all monomials.",
+      "scope_and_credit": "The real domain comes from Section Two. The Appendix asks for a representation of the printed polynomial in those variables.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73e3bf545b2621fcffee1ea7bb3269452d00a85c66f33f43040da3f6b4b18c2c",
+  "repository": "lean4human/L4H-20261212-010321-BE33-SixDimensionalInverseRelativeGainArrayPolynomialSumOfSquares",
+  "reviewer_operation": "site-review-Sb_wkzO4UiEEzsJ-feO8Cq2zBMd_PLpmzbmPQ9vHmvk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Appendix A of the fixed Uhlmann preprint identifies the entry and explicitly asks about conversion to a sum of squares. The closing paragraph of Section Two on page five connects the polynomial to the six-dimensional array. The anchored clauses cover all fifteen variables, the unit triangular matrix, the inverse, the entrywise product, the adjugate position, the real coefficient ring, and the unrestricted finite family with a formal polynomial identity. The appendix supplies independent wording for this certificate question.",
+  "source_digest": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc",
+  "target_id": "proposition"
+}
