@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the fifteen indeterminates $a,b,c,d,e,f,g,h,i,j,k,m,n,p,q$ as the strictly lower triangular entries of the unit lower triangular matrix\n$$L=\\begin{pmatrix}\n1&0&0&0&0&0\\\\\na&1&0&0&0&0\\\\\nb&c&1&0&0&0\\\\\nd&e&f&1&0&0\\\\\ng&h&i&j&1&0\\\\\nk&m&n&p&q&1\n\\end{pmatrix}.$$",
+      "id": "real-unit-lower-triangular-parameters",
+      "lean_fragment": "  let X : Fin 15 → MvPolynomial (Fin 15) ℝ := MvPolynomial.X\n  let L : Matrix (Fin 6) (Fin 6) (MvPolynomial (Fin 15) ℝ) :=\n    !![1,    0,    0,    0,    0,    0;\n       X 0,  1,    0,    0,    0,    0;\n       X 1,  X 2,  1,    0,    0,    0;\n       X 3,  X 4,  X 5,  1,    0,    0;\n       X 6,  X 7,  X 8,  X 9,  1,    0;\n       X 10, X 11, X 12, X 13, X 14, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $N=L-I_6$ and $K=I_6-N+N^2-N^3+N^4-N^5=L^{-1}$. Form",
+      "id": "nilpotent-part-and-inverse",
+      "lean_fragment": "  let N := L - 1\n  let K := 1 - N + N ^ 2 - N ^ 3 + N ^ 4 - N ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$H=(LL^{\\mathsf T})\\circ(K^{\\mathsf T}K),\\qquad F=\\bigl(\\operatorname{adj} H\\bigr)_{1,2}.$$\nHere $\\circ$ denotes entrywise multiplication and $\\operatorname{adj}$ denotes the adjugate. Its first-row, second-column entry $F$ is the polynomial printed in the appendix for the six-dimensional inverse relative gain array.",
+      "id": "entrywise-product-and-adjugate-entry",
+      "lean_fragment": "  let R := L * L.transpose\n  let Rinv := K.transpose * K\n  let H : Matrix (Fin 6) (Fin 6) (MvPolynomial (Fin 15) ℝ) :=\n    Matrix.of fun i j => R i j * Rinv i j\n  ∃ (count : ℕ) (terms : Fin count → MvPolynomial (Fin 15) ℝ),\n    Matrix.adjugate H 0 1 = Finset.univ.sum (fun i : Fin count => terms i ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a nonnegative integer $t$ and a family of real polynomials $Q_1,\\ldots,Q_t$ in the same fifteen indeterminates such that\n$$F=\\sum_{r=1}^{t} Q_r^2 \\quad\\text{in }\\mathbb{R}[a,b,c,d,e,f,g,h,i,j,k,m,n,p,q]\\,?$$",
+      "id": "finite-sum-of-squares",
+      "lean_fragment": "  ∃ (count : ℕ) (terms : Fin count → MvPolynomial (Fin 15) ℝ),\n    Matrix.adjugate H 0 1 = Finset.univ.sum (fun i : Fin count => terms i ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient field is $\\mathbb{R}$. The indeterminates are unconstrained, and the required equality is an identity of polynomials.",
+      "id": "unconstrained-real-polynomial-identity",
+      "lean_fragment": "  ∃ (count : ℕ) (terms : Fin count → MvPolynomial (Fin 15) ℝ),\n    Matrix.adjugate H 0 1 = Finset.univ.sum (fun i : Fin count => terms i ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8767c76823ed4e11acb041dec6e34fd992be68e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a finite family of real polynomials in fifteen indeterminates whose squared sum equals the fixed appendix polynomial as a polynomial identity.",
+      "credit": "Jeffrey Uhlmann posed the conversion question and printed the polynomial in the appendix of his 2023 preprint. He credits earlier joint work with J. Wang for the four-dimensional result.",
+      "motivation": "A sum of squares would certify that the representative off-diagonal numerator of the six-dimensional inverse relative gain array is nonnegative for every real Cholesky parameter assignment.",
+      "statement": "Use the fifteen indeterminates $a,b,c,d,e,f,g,h,i,j,k,m,n,p,q$ as the strictly lower triangular entries of the unit lower triangular matrix\n$$L=\\begin{pmatrix}\n1&0&0&0&0&0\\\\\na&1&0&0&0&0\\\\\nb&c&1&0&0&0\\\\\nd&e&f&1&0&0\\\\\ng&h&i&j&1&0\\\\\nk&m&n&p&q&1\n\\end{pmatrix}.$$\nSet $N=L-I_6$ and $K=I_6-N+N^2-N^3+N^4-N^5=L^{-1}$. Form\n$$H=(LL^{\\mathsf T})\\circ(K^{\\mathsf T}K),\\qquad F=\\bigl(\\operatorname{adj} H\\bigr)_{1,2}.$$\nHere $\\circ$ denotes entrywise multiplication and $\\operatorname{adj}$ denotes the adjugate. Its first-row, second-column entry $F$ is the polynomial printed in the appendix for the six-dimensional inverse relative gain array.\n\nDoes there exist a nonnegative integer $t$ and a family of real polynomials $Q_1,\\ldots,Q_t$ in the same fifteen indeterminates such that\n$$F=\\sum_{r=1}^{t} Q_r^2 \\quad\\text{in }\\mathbb{R}[a,b,c,d,e,f,g,h,i,j,k,m,n,p,q]\\,?$$",
+      "title": "Is Uhlmann’s six-dimensional inverse relative gain array polynomial a sum of squares?"
+    },
+    "zh": {
+      "contribution": "冻结命题询问能否找到有限个十五元实系数多项式，使其平方和恒等于附录列出的固定多项式。",
+      "credit": "Jeffrey Uhlmann 在其二〇二三年预印本附录刊出该多项式并提出平方和问题。他将四维结果归于与 J. Wang 合作的早期研究。",
+      "motivation": "若能写成平方和，就能证明六维逆相对增益阵列的代表性非对角元分子在所有实 Cholesky 参数处均非负。",
+      "statement": "用十五个不定元 $a,b,c,d,e,f,g,h,i,j,k,m,n,p,q$ 填入单位下三角矩阵的严格下三角部分\n$$L=\\begin{pmatrix}\n1&0&0&0&0&0\\\\\na&1&0&0&0&0\\\\\nb&c&1&0&0&0\\\\\nd&e&f&1&0&0\\\\\ng&h&i&j&1&0\\\\\nk&m&n&p&q&1\n\\end{pmatrix}.$$\n令 $N=L-I_6$，取 $K=I_6-N+N^2-N^3+N^4-N^5=L^{-1}$。定义\n$$H=(LL^{\\mathsf T})\\circ(K^{\\mathsf T}K),\\qquad F=\\bigl(\\operatorname{adj} H\\bigr)_{1,2}.$$\n其中 $\\circ$ 表示逐项乘法，$\\operatorname{adj}$ 表示伴随矩阵。取伴随矩阵第一行第二列所得的 $F$，就是附录为六维逆相对增益阵列列出的多项式。\n\n是否存在非负整数 $t$ 及同一组十五个不定元上的实系数多项式 $Q_1,\\ldots,Q_t$，使得\n$$F=\\sum_{r=1}^{t} Q_r^2 \\quad\\text{in }\\mathbb{R}[a,b,c,d,e,f,g,h,i,j,k,m,n,p,q]\\,?$$",
+      "title": "Uhlmann 的六维逆相对增益阵列代表项多项式能否写成平方和？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010321-BE33-SixDimensionalInverseRelativeGainArrayPolynomialSumOfSquares",
+  "review_scope": {
+    "boundary_cases": "All real parameter choices are allowed. The natural number of terms includes zero, whose finite sum is zero. The zero parameter assignment is valid.",
+    "correspondence": {
+      "conclusion": "There is a finite family of real polynomials in the same variables whose squared sum is equal to the fixed polynomial as an identity.",
+      "correspondence": "The matrix entries, alternating inverse, entrywise product, adjugate convention and finite sum have direct counterparts in the frozen Lean text. The first row and second column use Lean indices zero and one.",
+      "definitions": "The strictly lower triangular entries are fifteen free real polynomial variables. The alternating finite sum defines the triangular inverse, and the adjugate entry of the entrywise product defines the fixed numerator.",
+      "hypotheses": "The real coefficient ring and the unit lower triangular matrix are built into the definitions. Every real assignment is allowed, and the square summands have arbitrary polynomial degree.",
+      "reviewer": "site-review-Sb_wkzO4UiEEzsJ-feO8Cq2zBMd_PLpmzbmPQ9vHmvk",
+      "scope": "The appendix asks about a specific polynomial certificate. Section Two asks for the full inverse relative gain array property, and Section Four raises the separate unrestricted diagonal-spectrum majorization question.",
+      "source_statement": "The closing paragraph on page five identifies the representative six-dimensional entry. Appendix A asks on page eleven whether the displayed polynomial can be converted to a sum of squares and prints it through page twenty-three."
+    },
+    "dependencies": "Section Two supplies normalized Cholesky and the entrywise relative gain product. Appendix A gives the polynomial and the conversion question. The frozen target uses matrix operations, adjugate and finite sums from Mathlib.",
+    "domains": "The ambient ring consists of multivariate polynomials over the reals, with fifteen free variables. Both matrix index sets have size six.",
+    "nonvacuity": "When the first variable is one and all other variables are zero, the adjugate entry is one. The target therefore requires an actual representation of a nonzero polynomial.",
+    "preparer": "site-publication-f8767c76823ed4e11acb041dec6e34fd992be68e",
+    "reviewer": "site-review-Sb_wkzO4UiEEzsJ-feO8Cq2zBMd_PLpmzbmPQ9vHmvk",
+    "source_sha256": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc",
+    "target_digest": "e1454477720de245d8916636fed713bc3c0ded2d65637dd29fead559f9ac7e03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey Uhlmann"
+    ],
+    "locator": "Appendix A, opening paragraphs on page 11 and the polynomial on pages 11 through 23. See also the closing paragraph of Section Two on page 5.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey Uhlmann printed the polynomial and raised the question about its sum-of-squares form in the appendix.",
+    "revision": "f8767c76823ed4e11acb041dec6e34fd992be68e",
+    "sha256": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc"
+  },
+  "source_digest": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc",
+  "sources": {
+    "README.md": {
+      "sha256": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let X : Fin 15 → MvPolynomial (Fin 15) ℝ := MvPolynomial.X\n  let L : Matrix (Fin 6) (Fin 6) (MvPolynomial (Fin 15) ℝ) :=\n    !![1,    0,    0,    0,    0,    0;\n       X 0,  1,    0,    0,    0,    0;\n       X 1,  X 2,  1,    0,    0,    0;\n       X 3,  X 4,  X 5,  1,    0,    0;\n       X 6,  X 7,  X 8,  X 9,  1,    0;\n       X 10, X 11, X 12, X 13, X 14, 1]\n  let N := L - 1\n  let K := 1 - N + N ^ 2 - N ^ 3 + N ^ 4 - N ^ 5\n  let R := L * L.transpose\n  let Rinv := K.transpose * K\n  let H : Matrix (Fin 6) (Fin 6) (MvPolynomial (Fin 15) ℝ) :=\n    Matrix.of fun i j => R i j * Rinv i j\n  ∃ (count : ℕ) (terms : Fin count → MvPolynomial (Fin 15) ℝ),\n    Matrix.adjugate H 0 1 = Finset.univ.sum (fun i : Fin count => terms i ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "e1454477720de245d8916636fed713bc3c0ded2d65637dd29fead559f9ac7e03"
+  },
+  "target_id": "proposition"
+}
