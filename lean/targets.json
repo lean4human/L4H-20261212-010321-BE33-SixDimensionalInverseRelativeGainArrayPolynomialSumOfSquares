@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010321-BE33-SixDimensionalInverseRelativeGainArrayPolynomialSumOfSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use the fifteen indeterminates $a,b,c,d,e,f,g,h,i,j,k,m,n,p,q$ as the strictly lower triangular entries of the unit lower triangular matrix\n$$L=\\begin{pmatrix}\n1&0&0&0&0&0\\\\\na&1&0&0&0&0\\\\\nb&c&1&0&0&0\\\\\nd&e&f&1&0&0\\\\\ng&h&i&j&1&0\\\\\nk&m&n&p&q&1\n\\end{pmatrix}.$$\nSet $N=L-I_6$ and $K=I_6-N+N^2-N^3+N^4-N^5=L^{-1}$. Form\n$$H=(LL^{\\mathsf T})\\circ(K^{\\mathsf T}K),\\qquad F=\\bigl(\\operatorname{adj} H\\bigr)_{1,2}.$$\nHere $\\circ$ denotes entrywise multiplication and $\\operatorname{adj}$ denotes the adjugate. Its first-row, second-column entry $F$ is the polynomial printed in the appendix for the six-dimensional inverse relative gain array.\n\nDoes there exist a nonnegative integer $t$ and a family of real polynomials $Q_1,\\ldots,Q_t$ in the same fifteen indeterminates such that\n$$F=\\sum_{r=1}^{t} Q_r^2 \\quad\\text{in }\\mathbb{R}[a,b,c,d,e,f,g,h,i,j,k,m,n,p,q]\\,?$$",
+          "title": "Is Uhlmann’s six-dimensional inverse relative gain array polynomial a sum of squares?",
+          "value": "A sum-of-squares identity would certify that the representative off-diagonal entry has a nonnegative numerator throughout the six-dimensional Cholesky parameter space."
+        },
+        "zh": {
+          "statement": "用十五个不定元 $a,b,c,d,e,f,g,h,i,j,k,m,n,p,q$ 填入单位下三角矩阵的严格下三角部分\n$$L=\\begin{pmatrix}\n1&0&0&0&0&0\\\\\na&1&0&0&0&0\\\\\nb&c&1&0&0&0\\\\\nd&e&f&1&0&0\\\\\ng&h&i&j&1&0\\\\\nk&m&n&p&q&1\n\\end{pmatrix}.$$\n令 $N=L-I_6$，取 $K=I_6-N+N^2-N^3+N^4-N^5=L^{-1}$。定义\n$$H=(LL^{\\mathsf T})\\circ(K^{\\mathsf T}K),\\qquad F=\\bigl(\\operatorname{adj} H\\bigr)_{1,2}.$$\n其中 $\\circ$ 表示逐项乘法，$\\operatorname{adj}$ 表示伴随矩阵。取伴随矩阵第一行第二列所得的 $F$，就是附录为六维逆相对增益阵列列出的多项式。\n\n是否存在非负整数 $t$ 及同一组十五个不定元上的实系数多项式 $Q_1,\\ldots,Q_t$，使得\n$$F=\\sum_{r=1}^{t} Q_r^2 \\quad\\text{in }\\mathbb{R}[a,b,c,d,e,f,g,h,i,j,k,m,n,p,q]\\,?$$",
+          "title": "Uhlmann 的六维逆相对增益阵列代表项多项式能否写成平方和？",
+          "value": "平方和恒等式将给出一个证书，证明在整个六维 Cholesky 参数空间上，代表性非对角元的分子均非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey Uhlmann"
+        ],
+        "locator": "Appendix A, opening paragraphs on page 11 and the polynomial on pages 11 through 23. See also the closing paragraph of Section Two on page 5.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey Uhlmann printed the polynomial and raised the question about its sum-of-squares form in the appendix.",
+        "revision": "f8767c76823ed4e11acb041dec6e34fd992be68e",
+        "sha256": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc"
+      },
+      "state": "preparing",
+      "target_digest": "e1454477720de245d8916636fed713bc3c0ded2d65637dd29fead559f9ac7e03"
+    }
+  }
 }
