@@ -24,6 +24,30 @@
           "value": "平方和恒等式将给出一个证书，证明在整个六维 Cholesky 参数空间上，代表性非对角元的分子均非负。"
         }
       },
+      "review": {
+        "boundary_cases": "All real parameter choices are allowed. The natural number of terms includes zero, whose finite sum is zero. The zero parameter assignment is valid.",
+        "correspondence": {
+          "conclusion": "There is a finite family of real polynomials in the same variables whose squared sum is equal to the fixed polynomial as an identity.",
+          "correspondence": "The matrix entries, alternating inverse, entrywise product, adjugate convention and finite sum have direct counterparts in the frozen Lean text. The first row and second column use Lean indices zero and one.",
+          "definitions": "The strictly lower triangular entries are fifteen free real polynomial variables. The alternating finite sum defines the triangular inverse, and the adjugate entry of the entrywise product defines the fixed numerator.",
+          "hypotheses": "The real coefficient ring and the unit lower triangular matrix are built into the definitions. Every real assignment is allowed, and the square summands have arbitrary polynomial degree.",
+          "reviewer": "site-review-Sb_wkzO4UiEEzsJ-feO8Cq2zBMd_PLpmzbmPQ9vHmvk",
+          "scope": "The appendix asks about a specific polynomial certificate. Section Two asks for the full inverse relative gain array property, and Section Four raises the separate unrestricted diagonal-spectrum majorization question.",
+          "source_statement": "The closing paragraph on page five identifies the representative six-dimensional entry. Appendix A asks on page eleven whether the displayed polynomial can be converted to a sum of squares and prints it through page twenty-three."
+        },
+        "dependencies": "Section Two supplies normalized Cholesky and the entrywise relative gain product. Appendix A gives the polynomial and the conversion question. The frozen target uses matrix operations, adjugate and finite sums from Mathlib.",
+        "domains": "The ambient ring consists of multivariate polynomials over the reals, with fifteen free variables. Both matrix index sets have size six.",
+        "evidence": {
+          "audit_sha256": "ed5d524848f0456cc57d609bad3d89a7594b03c6bbcd3ee3a6e21e67f2d15021",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73e3bf545b2621fcffee1ea7bb3269452d00a85c66f33f43040da3f6b4b18c2c"
+        },
+        "nonvacuity": "When the first variable is one and all other variables are zero, the adjugate entry is one. The target therefore requires an actual representation of a nonzero polynomial.",
+        "preparer": "site-publication-f8767c76823ed4e11acb041dec6e34fd992be68e",
+        "reviewer": "site-review-Sb_wkzO4UiEEzsJ-feO8Cq2zBMd_PLpmzbmPQ9vHmvk",
+        "source_sha256": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc",
+        "target_digest": "e1454477720de245d8916636fed713bc3c0ded2d65637dd29fead559f9ac7e03"
+      },
       "source": {
         "authors": [
           "Jeffrey Uhlmann"
@@ -34,7 +58,7 @@
         "revision": "f8767c76823ed4e11acb041dec6e34fd992be68e",
         "sha256": "3686d38bf60ac252a97a6899802b77fbfc3da17567d7f26d4f8bc75d51daafcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1454477720de245d8916636fed713bc3c0ded2d65637dd29fead559f9ac7e03"
     }
   }
